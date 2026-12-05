@@ -33,7 +33,7 @@ npm run preview
 
 A GitHub Pages preview is published from this repo:
 
-https://imtiazmahmud3438-ops.github.io/imtiaz-cyou/
+https://imtiazcyou.github.io/imtiaz-cyou/
 
 That preview is for looking at the design and source. It is **not** connected to the live imtiaz.cyou database or payment system.
 
