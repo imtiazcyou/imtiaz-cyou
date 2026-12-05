@@ -37,6 +37,12 @@ https://imtiazmahmud3438-ops.github.io/imtiaz-cyou/
 
 That preview is for looking at the design and source. It is **not** connected to the live imtiaz.cyou database or payment system.
 
+
+## GitHub Pages
+
+The live preview is deployed automatically by GitHub Actions. On every push to `main`, the workflow in `.github/workflows/pages.yml` runs `npm ci` and `npm run build` with `GITHUB_PAGES=true` (so Vite uses the `/imtiaz-cyou/` base path), copies `dist/index.html` to `dist/404.html` for client-side routes, and publishes the `dist` folder with the official GitHub Pages actions.
+
+You can also trigger it manually: **Actions → Deploy to GitHub Pages → Run workflow**.
 ## What this recreation includes
 
 - Homepage, shop (category filters + search), product pages
