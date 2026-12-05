@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(13% 0.006 80);
+  --foreground: oklch(96% 0.01 85);
+  --card: oklch(17.5% 0.01 80);
+  --card-foreground: oklch(96% 0.01 85);
+  --popover: oklch(17% 0.01 80);
+  --popover-foreground: oklch(96% 0.01 85);
+  --primary: oklch(82% 0.14 82);
+  --primary-foreground: oklch(16% 0.01 80);
+  --secondary: oklch(21% 0.012 80);
+  --secondary-foreground: oklch(94% 0.01 85);
+  --muted: oklch(20% 0.01 80);
+  --muted-foreground: oklch(70% 0.02 80);
+  --accent: oklch(86% 0.12 90);
+  --accent-foreground: oklch(16% 0.01 80);
+  --destructive: oklch(65% 0.2 22);
+  --destructive-foreground: oklch(98% 0 0);
+  --warning: oklch(82% 0.15 80);
+  --bkash: oklch(60% 0.22 355);
+  --border: oklch(82% 0.1 82 / 0.16);
+  --input: oklch(82% 0.1 82 / 0.2);
+  --ring: oklch(82% 0.14 82);
+  --gradient-app:
+    radial-gradient(900px 500px at 80% -10%, oklch(45% 0.1 80 / 0.22), transparent 60%),
+    radial-gradient(700px 400px at 0% 30%, oklch(40% 0.08 70 / 0.12), transparent 60%),
+    linear-gradient(180deg, oklch(13% 0.006 80), oklch(10% 0.005 80));
+  --gradient-brand: linear-gradient(120deg, oklch(86% 0.13 88), oklch(74% 0.14 70));
+  --shadow-glow: 0 8px 30px -10px oklch(82% 0.14 82 / 0.5);
+  --shadow-glow-lg: 0 14px 44px -10px oklch(82% 0.14 82 / 0.65);
+  --shadow-card: 0 20px 50px -25px oklch(0% 0 0 / 0.9);
+  --hero-wash: linear-gradient(90deg, var(--background), transparent 35%, transparent 85%, var(--background)),
+    linear-gradient(0deg, var(--background), transparent 25%);
+  --category-shade: linear-gradient(0deg, oklch(10% 0.005 80 / 0.98), oklch(10% 0.005 80 / 0.05) 85%);
+  --portrait-mask: linear-gradient(to right, transparent, black 18%, black 88%, transparent);
+  --portrait-bottom-mask: linear-gradient(to bottom, black 76%, transparent 100%);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--gradient-app);
+  color: var(--foreground);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+  }
+  .text-gradient {
+    background-image: var(--gradient-brand);
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .bg-gradient-brand {
+    background-image: var(--gradient-brand);
+  }
+}
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.glass {
+  background: color-mix(in oklab, var(--secondary) 45%, transparent);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.section-space {
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  min-height: 620px;
+  position: relative;
+}
+
+.hero-copy {
+  padding: 60px 0 65px;
+}
+
+.hero-portrait {
+  align-self: end;
+  height: 620px;
+  position: relative;
+}
+
+.hero-portrait-image {
+  object-fit: cover;
+  object-position: center 25%;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: var(--portrait-mask), var(--portrait-bottom-mask);
+  mask-image: var(--portrait-mask), var(--portrait-bottom-mask);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero-portrait:before {
+  content: "";
+  aspect-ratio: 1;
+  border: 2px solid color-mix(in oklab, var(--primary) 70%, transparent);
+  border-radius: 9999px;
+  width: 78%;
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.hero-signature {
+  border-left: 2px solid var(--primary);
+  padding-left: 16px;
+  position: absolute;
+  bottom: 56px;
+  left: 30px;
+}
+
+.hero-seal {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  display: flex;
+  position: absolute;
+  top: 85px;
+  right: 0;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 6px;
+}
+
+.photo-frame {
+  box-shadow: 0 20px 50px -25px color-mix(in oklab, var(--primary) 45%, transparent);
+  transition: box-shadow 0.5s, border-color 0.5s, transform 0.5s;
+}
+
+.photo-frame:hover {
+  box-shadow: 0 25px 60px -20px color-mix(in oklab, var(--primary) 65%, transparent);
+  transform: translateY(-3px);
+}
+
+.photo-zoom {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.photo-frame:hover .photo-zoom {
+  transform: scale(1.04);
+}
+
+.category-tile {
+  height: 210px;
+}
+
+.category-shade {
+  background: var(--category-shade);
+}
+
+.service-column + .service-column {
+  border-left: 1px solid var(--border);
+  padding-left: 28px;
+}
+
+.about-photo {
+  height: 510px;
+  overflow: hidden;
+}
+
+.about-caption {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-right: 15px;
+}
+
+@media (width <= 1023px) {
+  .hero-inner {
+    min-height: 570px;
+  }
+  .hero-portrait {
+    height: 570px;
+  }
+  .hero-seal {
+    top: 35px;
+    right: 5px;
+  }
+  .hero-signature {
+    left: 10px;
+  }
+  .service-column + .service-column {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (width <= 767px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy {
+    padding: 44px 0 0;
+  }
+  .hero-copy h1 {
+    font-size: 46px;
+  }
+  .hero-portrait {
+    justify-self: center;
+    width: 100%;
+    max-width: 430px;
+    height: 370px;
+    margin-top: 16px;
+  }
+  .hero-portrait-image {
+    object-position: center 28%;
+  }
+  .hero-signature {
+    bottom: 25px;
+    left: 15px;
+  }
+  .hero-seal {
+    padding: 10px;
+    font-size: 10px;
+    top: 40px;
+    right: 0;
+  }
+  .section-space {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .category-tile {
+    height: 185px;
+  }
+  .about-photo {
+    height: 420px;
+  }
+}
+
+@media (width <= 479px) {
+  .hero-portrait {
+    height: 300px;
+    margin-top: 10px;
+  }
+  .hero-signature {
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame,
+  .photo-zoom {
+    transition: none !important;
+    transform: none !important;
+  }
+}
